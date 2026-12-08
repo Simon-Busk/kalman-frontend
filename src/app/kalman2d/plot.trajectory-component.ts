@@ -52,38 +52,68 @@ export interface Point {
       }
 
       <!-- true value: drawn once -->
-      @if (truth(); as t) {
-        <circle [attr.cx]="sx(t.x)" [attr.cy]="sy(t.y)" r="6" class="truth-dot" />
-        <circle [attr.cx]="sx(t.x)" [attr.cy]="sy(t.y)" r="2" class="truth-center" />
+      @if (ifTruePoints()) {
+        @if (truth(); as t) {
+          <circle [attr.cx]="sx(t.x)" [attr.cy]="sy(t.y)" r="6" class="truth-dot" />
+          <circle [attr.cx]="sx(t.x)" [attr.cy]="sy(t.y)" r="2" class="truth-center" />
+        }
       }
 
       <!-- measurements -->
-      <polyline [attr.points]="path(measurements())" class="meas-line" />
-      @for (p of measurements(); track $index) {
-        <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="meas-dot" />
-        @if (p.label && showLabels()) {
-          <text [attr.x]="sx(p.x) + 6" [attr.y]="sy(p.y) + 12" class="label meas-label">
-            {{ p.label }}
-          </text>
+      @if (ifMeasurements()) {
+        <polyline [attr.points]="path(measurements())" class="meas-line" />
+        @for (p of measurements(); track $index) {
+          <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="meas-dot" />
+          @if (p.label && showLabels()) {
+            <text [attr.x]="sx(p.x) + 6" [attr.y]="sy(p.y) + 12" class="label meas-label">
+              {{ p.label }}
+            </text>
+          }
         }
       }
 
       <!-- Kalman estimate -->
-      <polyline [attr.points]="path(estimates())" class="est-line" />
-      @for (p of estimates(); track $index) {
-        <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="est-dot" />
-        @if (p.label && showLabels()) {
-          <text [attr.x]="sx(p.x) + 6" [attr.y]="sy(p.y) + 12" class="label est-label">
-            {{ p.label }}
-          </text>
+      @if (ifEstimates()) {
+        <polyline [attr.points]="path(estimates())" class="est-line" />
+        @for (p of estimates(); track $index) {
+          <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="est-dot" />
+          @if (p.label && showLabels()) {
+            <text [attr.x]="sx(p.x) + 6" [attr.y]="sy(p.y) + 12" class="label est-label">
+              {{ p.label }}
+            </text>
+          }
         }
       }
     </svg>
 
     <div class="legend">
-      <span><i class="sw truth"></i>True value</span>
-      <span><i class="sw meas"></i>Measurement</span>
-      <span><i class="sw est"></i>Kalman estimate</span>
+      <label class="toggle">
+        <input
+          class="sw truth"
+          type="checkbox"
+          [checked]="ifTruePoints()"
+          (change)="ifTruePoints.set($any($event.target).checked)"
+        />
+        True value
+      </label>
+      <label class="toggle">
+        <input
+          class="sw meas"
+          type="checkbox"
+          [checked]="ifMeasurements()"
+          (change)="ifMeasurements.set($any($event.target).checked)"
+        />
+        Measurement
+      </label>
+      <label class="toggle">
+        <input
+          class="sw est"
+          type="checkbox"
+          [checked]="ifEstimates()"
+          (change)="ifEstimates.set($any($event.target).checked)"
+        />
+        Kalman estimate
+      </label>
     </div>
     <div class="legend">
       <label class="toggle">
@@ -183,20 +213,20 @@ export interface Point {
         flex-shrink: 0;
         margin-right: 0;
       }
-      .legend input[type="checkbox"] {
-          width: 14px;
-          height: 14px;
-          margin: 0;
-          flex-shrink: 0;
+      .legend input[type='checkbox'] {
+        width: 14px;
+        height: 14px;
+        margin: 0;
+        flex-shrink: 0;
       }
       .sw.truth {
-        background: #888;
+        accent-color: #888;
       }
       .sw.meas {
-        background: #2a78d6;
+        accent-color: #2a78d6;
       }
       .sw.est {
-        background: #1baf7a;
+        accent-color: #1baf7a;
       }
       .confidence-input input {
         width: 3.5rem;
@@ -239,6 +269,9 @@ export class TrajectoryPlotComponent {
   measurements = input<Point[]>([]);
   estimates = input<Point[]>([]);
 
+  ifTruePoints = signal(true);
+  ifMeasurements = signal(true);
+  ifEstimates = signal(true);
   showLabels = signal(true);
   confidenceCheck = signal(true);
 

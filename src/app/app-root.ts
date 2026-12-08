@@ -29,6 +29,7 @@ import { RouterOutlet, RouterLink } from '@angular/router';
         background: var(--button-bg);
         color: var(--button-text);
         border-radius: 4px;
+        min-width: 100px;
       }
 
       nav a:hover {
@@ -37,4 +38,4 @@ import { RouterOutlet, RouterLink } from '@angular/router';
     `,
   ],
 })
-export class App {}
+export class AppRoot {}

@@ -110,7 +110,8 @@
   <div class="step-input">
     <label>
       New measurement
-      <input type="number" [(ngModel)]="nextMeasurement" step="0.1" />
+      <input type="number" [(ngModel)]="nextMeasurement" step="0.1"
+      (keyup.enter)="sendStep()"/>
     </label>
     <button (click)="sendStep()" [disabled]="loading()">
       {{ loading() ? '…' : 'Step →' }}

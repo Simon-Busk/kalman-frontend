@@ -87,8 +87,10 @@
     <div class="step-input">
       <label>
         New measurement
-        <input type="number" [(ngModel)]="nextMeasurement[0]" step="0.1" />
-        <input type="number" [(ngModel)]="nextMeasurement[1]" step="0.1" />
+        <input type="number" [(ngModel)]="nextMeasurement[0]" step="0.1"
+        (keyup.enter)="sendStep()" />
+        <input type="number" [(ngModel)]="nextMeasurement[1]" step="0.1"
+        (keyup.enter)="sendStep()" />
       </label>
       <button (click)="sendStep()" [disabled]="loading()">
         {{ loading() ? '…' : 'Step →' }}
@@ -166,7 +168,7 @@
 
     @if (history().length > 0) {
     <plot-trajectory
-      [truth]="{x: trueValue[0], y: trueValue[1]}"
+      [truth]="truePoint()"
       [measurements]="measPoints()"
       [estimates]="estPoints()" />
     }
