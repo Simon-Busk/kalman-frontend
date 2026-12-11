@@ -13,6 +13,16 @@ export interface MultivariateMeasurementRequest {
   measurement: number[];
 }
 
+export interface MultivaraiteSimulationRequest {
+  startX: number;
+  startY: number;
+  velocityX: number;
+  velocityY: number;
+  varianceX: number;
+  varianceY: number;
+  numberOfMeasurements: number;
+}
+
 // ── Response models ───────────────────────────────────────────────────────────
 
 export interface MultivariateFilterState {

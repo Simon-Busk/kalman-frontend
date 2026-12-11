@@ -6,6 +6,7 @@ import {
   MultivariateInitRequest,
   MultivariateMeasurementRequest,
   MultivariateStepResult,
+  MultivaraiteSimulationRequest
 } from './kalman2d.models';
 
 @Injectable({ providedIn: 'root' })
@@ -22,7 +23,11 @@ export class MultivariateKalmanService {
    * Initialise (or re-initialise) the filter for this browser session.
    */
   init(request: MultivariateInitRequest, id: string): Observable<MultivariateFilterState> {
-    return this.http.post<MultivariateFilterState>(`${this.base}${id}/multivariate/init`, request, this.opts);
+    return this.http.post<MultivariateFilterState>(
+      `${this.base}${id}/multivariate/init`,
+      request,
+      this.opts,
+    );
   }
 
   /**
@@ -55,5 +60,9 @@ export class MultivariateKalmanService {
    */
   reset(id: string): Observable<void> {
     return this.http.delete<void>(`${this.base}${id}/multivariate/reset`, this.opts);
+  }
+
+  simulation(request: MultivaraiteSimulationRequest, id: string): Observable<MultivariateStepResult[]> {
+    return this.http.post<MultivariateStepResult[]>(`${this.base}${id}/2dsimulation`, request, this.opts);
   }
 }

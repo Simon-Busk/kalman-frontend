@@ -61,7 +61,9 @@ export interface Point {
 
       <!-- measurements -->
       @if (ifMeasurements()) {
-        <polyline [attr.points]="path(measurements())" class="meas-line" />
+        @if (connections()) {
+          <polyline [attr.points]="path(measurements())" class="meas-line" />
+        }
         @for (p of measurements(); track $index) {
           <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="meas-dot" />
           @if (p.label && showLabels()) {
@@ -74,7 +76,9 @@ export interface Point {
 
       <!-- Kalman estimate -->
       @if (ifEstimates()) {
-        <polyline [attr.points]="path(estimates())" class="est-line" />
+        @if (connections()) {
+          <polyline [attr.points]="path(estimates())" class="est-line" />
+        }
         @for (p of estimates(); track $index) {
           <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="est-dot" />
           @if (p.label && showLabels()) {
@@ -125,7 +129,17 @@ export interface Point {
         />
         Step labels
       </label>
-
+      <label class="toggle">
+        <input
+          class="label-check"
+          type="checkbox"
+          [checked]="connections()"
+          (change)="connections.set($any($event.target).checked)"
+        />
+        Connections
+      </label>
+    </div>
+    <div class="legend">
       <label class="toggle">
         <input
           class="label-check"
@@ -274,6 +288,7 @@ export class TrajectoryPlotComponent {
   ifEstimates = signal(true);
   showLabels = signal(true);
   confidenceCheck = signal(true);
+  connections = signal(true);
 
   /** Square bounds so the x and y axes share one scale (a true "map"). */
   private bounds = computed(() => {
