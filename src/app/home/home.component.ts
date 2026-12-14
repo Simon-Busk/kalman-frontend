@@ -22,6 +22,10 @@ import { RouterLink } from '@angular/router';
       <button routerLink="/2dvelocity" class="button-home">
         2-dimensional with constant velocity.
       </button>
+      <br/>
+      <button routerLink="/2dsimulation" class="button-home">
+        2-dimensional simulation
+      </button>
     </div>
   `,
   styles: `

@@ -28,7 +28,6 @@ type State2D = Point2D & {vx: number, vy: number};
     FormsModule,
     RouterLink,
     TrajectoryPlotComponent,
-    TrajectoryPlotComponent,
   ],
   templateUrl: './kalman2d-velocity-component.html',
   styleUrl: '/kalman2d-velocity-component.css',

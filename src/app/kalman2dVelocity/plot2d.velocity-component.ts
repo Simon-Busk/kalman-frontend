@@ -155,15 +155,17 @@ interface Arrow {
         Step labels
       </label>
 
-      <label class="toggle">
-        <input
-          class="label-check"
-          type="checkbox"
-          [checked]="showArrows()"
-          (change)="showArrows.set($any($event.target).checked)"
-        />
-        Velocity arrows
-      </label>
+      @if (withVelocity()) {
+        <label class="toggle">
+          <input
+            class="label-check"
+            type="checkbox"
+            [checked]="showArrows()"
+            (change)="showArrows.set($any($event.target).checked)"
+          />
+          Velocity arrows
+        </label>
+      }
 
       <label class="toggle">
         <input
@@ -329,6 +331,7 @@ export class TrajectoryPlotComponent {
   truth = input<Point2D[]>([]);
   measurements = input<Point2D[]>([]);
   estimates = input<Point2D[]>([]);
+  withVelocity = input<boolean>(true);
 
   ifTruePoints = signal(true);
   ifMeasurements = signal(true);

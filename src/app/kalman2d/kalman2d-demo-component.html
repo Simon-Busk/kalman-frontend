@@ -167,10 +167,11 @@
     <p>All differences are taken as the Euclidean distance between 2 points in 2 dimensions.</p>
 
     @if (history().length > 0) {
-    <plot-trajectory
-      [truth]="truePoint()"
+    <plot2d-velocity-trajectory
+      [truth]="[truePoint()]"
       [measurements]="measPoints()"
-      [estimates]="estPoints()" />
+      [estimates]="estPoints()"
+      [withVelocity]="false"/>
     }
 
   </section>

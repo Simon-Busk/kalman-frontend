@@ -5,7 +5,7 @@ import { MultivariateFilterState, MultivariateStepResult } from './kalman2d.mode
 import { MultivariateKalmanService } from './multivariate.kalman.service';
 import { RouterLink } from '@angular/router';
 import {HttpErrorResponse} from '@angular/common/http';
-import { TrajectoryPlotComponent } from './plot.trajectory-component';
+import { TrajectoryPlotComponent } from '../kalman2dVelocity/plot2d.velocity-component';
 
 @Component({
   selector: 'app-kalman-demo',
@@ -54,7 +54,7 @@ export class Kalman2dDemoComponent implements OnInit {
 
   ngOnInit() {
     // Try to restore state if the user already has an active session
-    this.multivariateKalman.getState("static").subscribe({
+    this.multivariateKalman.getState('static').subscribe({
       next: (s) => {
         this.state.set(s);
         this.initialised.set(true);
@@ -85,11 +85,14 @@ export class Kalman2dDemoComponent implements OnInit {
     this.error = '';
     this.fieldErrors.set({});
     this.multivariateKalman
-      .init({
-        initialState: this.firstMeasurement,
-        processNoise: this.processNoise,
-        measurementNoise: this.measurementNoise,
-      }, "static")
+      .init(
+        {
+          initialState: this.firstMeasurement,
+          processNoise: this.processNoise,
+          measurementNoise: this.measurementNoise,
+        },
+        'static',
+      )
       .subscribe({
         next: (s) => {
           this.state.set(s);
@@ -110,7 +113,7 @@ export class Kalman2dDemoComponent implements OnInit {
     if (this.nextMeasurement == null) return;
     this.loading.set(true);
     this.error = '';
-    this.multivariateKalman.step({ measurement: this.nextMeasurement }, "static").subscribe({
+    this.multivariateKalman.step({ measurement: this.nextMeasurement }, 'static').subscribe({
       next: (result) => {
         this.history.update((h) => [result, ...h]); // newest at the top
         this.state.set(result);
@@ -125,7 +128,7 @@ export class Kalman2dDemoComponent implements OnInit {
   }
 
   resetFilter() {
-    this.multivariateKalman.reset("static").subscribe({
+    this.multivariateKalman.reset('static').subscribe({
       next: () => {
         this.initialised.set(false);
         this.history.set([]);
@@ -143,12 +146,18 @@ export class Kalman2dDemoComponent implements OnInit {
   private ordered = computed(() => [...this.history()].reverse());
 
   measPoints = computed(() =>
-    this.ordered().map((r) => ({ x: r.measurement[0], y: r.measurement[1], label: String(r.step) })),
+    this.ordered().map((r) => ({
+      x: r.measurement[0],
+      y: r.measurement[1],
+      label: String(r.step),
+    })),
   );
   estPoints = computed(() =>
     this.ordered().map((r) => ({
-      x: r.estimate[0], y: r.estimate[1], label: String(r.step),
-      cov: {xx: r.uncertainty[0][0], xy: r.uncertainty[0][1], yy: r.uncertainty[1][1]},
+      x: r.estimate[0],
+      y: r.estimate[1],
+      label: String(r.step),
+      cov: { xx: r.uncertainty[0][0], xy: r.uncertainty[0][1], yy: r.uncertainty[1][1] },
     })),
   );
   truePoint = computed(() => ({ x: this.trueValue[0], y: this.trueValue[1] }));

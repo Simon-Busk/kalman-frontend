@@ -40,6 +40,7 @@
     </button>
   </section>
 
+  <!-- Data visualization -->
   <section *ngIf="initialised()">
     <h3>2. Simulated data</h3>
 
@@ -53,8 +54,8 @@
         <th>Measurement z</th>
         <th>KF Estimate x̂</th>
         <th>Measurement error</th>
-        <th>|(x,y) - true position|</th>
-        <th>|(v_x, v_y) - true velocity|</th>
+        <th>|<div class="vec"> <div>x</div><div>y</div></div> - true|</th>
+        <th>|<div class="vec"><div>v_x</div><div>v_y</div></div> - true|</th>
       </tr>
       </thead>
       <tbody>
