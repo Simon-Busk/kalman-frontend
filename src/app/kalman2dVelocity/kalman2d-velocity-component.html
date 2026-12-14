@@ -20,7 +20,7 @@
         <input type="number" [(ngModel)]="initialState[1]" step="0.1" />
       </label>
       <label>
-        Initial velocity (v_x, v_y):
+        Initial velocity (v<sub>x</sub>, v<sub>y</sub>):
         <input type="number" [(ngModel)]="initialState[2]" step="0.1" />
         <input type="number" [(ngModel)]="initialState[3]" step="0.1" />
       </label>
@@ -183,10 +183,6 @@
       {{ loading() ? 'Initialising…' : 'Initialise Filter' }}
     </button>
 
-    <p>
-      Go back to 1 dimensional case by clicking on button below.
-    </p>
-    <button routerLink="/kalman">1 dimensional Kalman filter</button>
   </section>
 
   <!-- ── Step input ───────────────────────────────────────────────── -->
@@ -208,7 +204,7 @@
     </div>
     <div *ngIf="state" class="live-state">
       Step <strong>{{ state()!.step }}</strong> &nbsp;|&nbsp;
-      <span class="live-state-label">Estimate x:</span>
+      <span class="live-state-label">Estimate <div class="matrix"><div>x</div><div>v<sub>x</sub></div><div>y</div><div>v<sub>y</sub></div></div>:</span>
       <div class="matrix">
         <strong>{{ state()!.estimate[0] | number: '1.4-4' }}</strong>
         <strong>{{ state()!.estimate[2] | number: '1.4-4' }}</strong>
@@ -229,7 +225,7 @@
         <strong>{{ state()!.kalmanGain[1][0] | number: '1.4-4' }}</strong>
         <strong>{{ state()!.kalmanGain[1][1] | number: '1.4-4' }}</strong>
       </div> |
-      <span class="live-state-label">True position and velocity:</span>
+      <span class="live-state-label">True values <div class="matrix"><div>x</div><div>v<sub>x</sub></div><div>y</div><div>v<sub>y</sub></div></div>:</span>
       <div class="matrix">
         <strong>{{ truePosition[0]}}</strong>
         <strong>{{ trueVelocity[0]}}</strong>
@@ -246,11 +242,11 @@
       <thead>
       <tr>
         <th>Step</th>
-        <th>Measurement z</th>
-        <th>KF Estimate x̂</th>
+        <th>Measurement <div class="vec"><div>x</div><div>y</div></div></th>
+        <th>KF Estimate <div class="matrix"><div>x</div><div>v<sub>x</sub></div><div>y</div><div>v<sub>y</sub></div></div></th>
         <th>Measurement error</th>
-        <th>|(x,y) - true position|</th>
-        <th>|(v_x, v_y) - true velocity|</th>
+        <th>Estimate position error</th>
+        <th>Estimate velocity error</th>
       </tr>
       </thead>
       <tbody>

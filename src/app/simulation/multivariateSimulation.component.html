@@ -46,16 +46,25 @@
 
     <button (click)="resetFilter()" class="reset">Reset</button>
 
+    <h4>Data plot: </h4>
+
+    <plot2d-velocity-trajectory
+        [truth]="truthHistory()"
+        [measurements]="measPoints()"
+        [estimates]="estPoints()" />
+
     <!-- Results table -->
-    <table *ngIf="history().length > 0">
+    <br>
+    <h4>Data table: </h4>
+    <table>
       <thead>
       <tr>
         <th>Step</th>
-        <th>Measurement z</th>
-        <th>KF Estimate x̂</th>
+        <th>Measurement <div class="vec"><div>x</div><div>y</div></div></th>
+        <th>KF Estimate <div class="matrix"><div>x</div><div>v<sub>x</sub></div><div>y</div><div>v<sub>y</sub></div></div></th>
         <th>Measurement error</th>
-        <th>|<div class="vec"> <div>x</div><div>y</div></div> - true|</th>
-        <th>|<div class="vec"><div>v_x</div><div>v_y</div></div> - true|</th>
+        <th>Estimate position error</th>
+        <th>Estimate velocity error</th>
       </tr>
       </thead>
       <tbody>
@@ -87,13 +96,6 @@
     </table>
 
     <p>All differences are taken as the Euclidean distance between 2 points in 2 dimensions.</p>
-
-    @if (history().length > 0) {
-      <plot2d-velocity-trajectory
-        [truth]="truthHistory()"
-        [measurements]="measPoints()"
-        [estimates]="estPoints()" />
-    }
 
   </section>
   <p *ngIf="error" class="error">{{ error }}</p>

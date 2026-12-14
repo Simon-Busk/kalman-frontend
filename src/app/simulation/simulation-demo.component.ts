@@ -3,7 +3,6 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { KalmanService } from '../kalman/kalman.service';
 import { StepResult } from '../kalman/kalman.models';
-import { RouterLink } from '@angular/router';
 
 
 /**
@@ -23,7 +22,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-simulation-demo',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: '/simulation-demo.component.html',
   styleUrl: '/simulation-demo.component.css',
 })

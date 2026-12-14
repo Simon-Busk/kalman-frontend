@@ -1,5 +1,4 @@
 import { Component, computed, input, signal } from '@angular/core';
-import { Point2D } from './kalman-2d-velocity-component';
 
 interface Arrow {
   x1: number;
@@ -7,6 +6,17 @@ interface Arrow {
   y1: number;
   y2: number;
   head: string;
+}
+
+export interface Point2D {
+  x: number;
+  y: number;
+  /** Velocity. When set, an arrow is drawn from the point. */
+  vx?: number;
+  vy?: number;
+  label?: string;
+  /** Position variance. */
+  cov?: { xx: number; xy: number; yy: number };
 }
 
 @Component({

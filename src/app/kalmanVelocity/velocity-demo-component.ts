@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { MultivariateFilterState, MultivariateStepResult } from '../kalman2d/kalman2d.models';
 import { MultivariateKalmanService } from '../kalman2d/multivariate.kalman.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
 import { Point1D, TrajectoryPlot1DComponent } from './plot.velocity-component';
 
 type State1D = Point1D & {v: number};
@@ -12,7 +11,7 @@ type State1D = Point1D & {v: number};
 @Component({
   selector: 'app-kalman-demo',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TrajectoryPlot1DComponent],
+  imports: [CommonModule, FormsModule, TrajectoryPlot1DComponent],
   templateUrl: './velocity-demo-component.html',
   styleUrl: '/velocity-demo-component.css',
 })

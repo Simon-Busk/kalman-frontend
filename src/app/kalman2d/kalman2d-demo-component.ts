@@ -3,14 +3,13 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common'
 import { MultivariateFilterState, MultivariateStepResult } from './kalman2d.models';
 import { MultivariateKalmanService } from './multivariate.kalman.service';
-import { RouterLink } from '@angular/router';
 import {HttpErrorResponse} from '@angular/common/http';
 import { TrajectoryPlotComponent } from '../kalman2dVelocity/plot2d.velocity-component';
 
 @Component({
   selector: 'app-kalman-demo',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TrajectoryPlotComponent],
+  imports: [CommonModule, FormsModule, TrajectoryPlotComponent],
   templateUrl: './kalman2d-demo-component.html',
   styleUrl: '/kalman2d-demo-component.css',
 })

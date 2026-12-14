@@ -4,18 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MultivariateStepResult } from '../kalman2d/kalman2d.models';
 import { MultivariateKalmanService } from '../kalman2d/multivariate.kalman.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { TrajectoryPlotComponent } from '../kalman2dVelocity/plot2d.velocity-component';
-
-export interface Point2D {
-  x: number;
-  y: number;
-  /** Velocity. When set, an arrow is drawn from the point. */
-  vx?: number;
-  vy?: number;
-  label?: string;
-  /** Position variance. */
-  cov?: { xx: number; xy: number; yy: number };
-}
+import { Point2D, TrajectoryPlotComponent } from '../kalman2dVelocity/plot2d.velocity-component';
 
 type State2D = Point2D & { vx: number; vy: number };
 

@@ -3,7 +3,6 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { KalmanService } from './kalman.service';
 import { FilterState, StepResult } from './kalman.models';
-import { RouterLink } from '@angular/router';
 
 /**
  * KalmanDemoComponent
@@ -22,7 +21,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-kalman-demo',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './kalman-demo.component.html',
   styleUrl: '/kalman-demo.component.css'
 })
