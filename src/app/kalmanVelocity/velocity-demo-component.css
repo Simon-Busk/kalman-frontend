@@ -101,7 +101,7 @@ input {
 }
 
 
-.kalman-multi {
+.velocity {
   font-family: monospace;
   max-width: 1200px;
   margin: 2rem auto;

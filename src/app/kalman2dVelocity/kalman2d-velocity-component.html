@@ -209,9 +209,11 @@
     <div *ngIf="state" class="live-state">
       Step <strong>{{ state()!.step }}</strong> &nbsp;|&nbsp;
       <span class="live-state-label">Estimate x:</span>
-      <div class="vec">
+      <div class="matrix">
         <strong>{{ state()!.estimate[0] | number: '1.4-4' }}</strong>
+        <strong>{{ state()!.estimate[2] | number: '1.4-4' }}</strong>
         <strong>{{ state()!.estimate[1] | number: '1.4-4' }}</strong>
+        <strong>{{ state()!.estimate[3] | number: '1.4-4' }}</strong>
       </div> &nbsp;|&nbsp;
       <span class="live-state-label">Uncertainty P:</span>
       <div class="matrix">
@@ -227,10 +229,12 @@
         <strong>{{ state()!.kalmanGain[1][0] | number: '1.4-4' }}</strong>
         <strong>{{ state()!.kalmanGain[1][1] | number: '1.4-4' }}</strong>
       </div> |
-      <span class="live-state-label">True value:</span>
-      <div class="vec">
+      <span class="live-state-label">True position and velocity:</span>
+      <div class="matrix">
         <strong>{{ truePosition[0]}}</strong>
+        <strong>{{ trueVelocity[0]}}</strong>
         <strong>{{ truePosition[1]}}</strong>
+        <strong>{{ trueVelocity[1]}}</strong>
       </div>
 
     </div>
@@ -263,9 +267,11 @@
           </div>
         </td>
         <td>
-          <div class="vec">
+          <div class="matrix">
             <div>{{ r.estimate[0] | number: '1.4-4' }}</div>
+            <div>{{ r.estimate[2] | number: '1.4-4' }}</div>
             <div>{{ r.estimate[1] | number: '1.4-4' }}</div>
+            <div>{{ r.estimate[3] | number: '1.4-4' }}</div>
           </div>
         </td>
         <td>{{ errorMeas(r) | number: '1.4-4' }}</td>

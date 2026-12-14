@@ -74,12 +74,18 @@ export class MultivariateSimulationComponent implements OnInit {
 
   loadState() {
     const savedHistory = localStorage.getItem('2dsimulation');
-    if (savedHistory) {
+    const truth = localStorage.getItem('truth');
+    if (savedHistory && truth) {
       try {
         this.history.set(JSON.parse(savedHistory));
+        this.truePosition = JSON.parse(truth)[0];
+        this.trueVelocity = JSON.parse(truth)[1];
+        this.numberOfSimulations = JSON.parse(truth)[2];
+        this.computeTruthHistory();
         this.initialised.set(true);
       } catch {
         localStorage.removeItem('2dsimulation');
+        localStorage.removeItem('truth');
         this.error = 'Failure in parsing the history from the local storage';
       }
     }
@@ -109,6 +115,7 @@ export class MultivariateSimulationComponent implements OnInit {
           this.loading.set(false);
           this.computeTruthHistory();
           localStorage.setItem('2dsimulation', JSON.stringify(this.history()));
+          localStorage.setItem('truth', JSON.stringify([this.truePosition, this.trueVelocity, this.numberOfSimulations]));
         },
         error: (err: HttpErrorResponse) => {
           this.fieldErrors.set(err.error ?? {});
@@ -122,9 +129,11 @@ export class MultivariateSimulationComponent implements OnInit {
     this.initialised.set(false);
     this.history.set([]);
     localStorage.removeItem('2dsimulation');
+    localStorage.removeItem('truth');
   }
 
   computeTruthHistory() {
+    this.truthHistory.set([]);
     for (let i = 0; i <= this.numberOfSimulations; i++) {
       const state = {
         x: this.truePosition[0] + i * this.trueVelocity[0],

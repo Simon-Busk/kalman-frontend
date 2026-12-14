@@ -58,7 +58,12 @@ interface Arrow {
           <polyline [attr.points]="path(truth())" class="truth-line" />
         }
         @for (t of truth(); track $index) {
-          <circle [attr.cx]="sx(t.x)" [attr.cy]="sy(t.y)" r="3.5" class="truth-center" />
+          <circle
+            [attr.cx]="sx(t.x)"
+            [attr.cy]="sy(t.y)"
+            [attr.r]="dotRadius()"
+            class="truth-center"
+          />
           @if (t.label && showLabels()) {
             <text [attr.x]="sx(t.x) + 6" [attr.y]="sy(t.y) + 12" class="label truth-label">
               {{ t.label }}
@@ -73,7 +78,7 @@ interface Arrow {
           <polyline [attr.points]="path(measurements())" class="meas-line" />
         }
         @for (p of measurements(); track $index) {
-          <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="meas-dot" />
+          <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" [attr.r]="dotRadius()" class="meas-dot" />
           @if (p.label && showLabels()) {
             <text [attr.x]="sx(p.x) + 6" [attr.y]="sy(p.y) + 12" class="label meas-label">
               {{ p.label }}
@@ -88,7 +93,7 @@ interface Arrow {
           <polyline [attr.points]="path(estimates())" class="est-line" />
         }
         @for (p of estimates(); track $index) {
-          <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" r="3.5" class="est-dot" />
+          <circle [attr.cx]="sx(p.x)" [attr.cy]="sy(p.y)" [attr.r]="dotRadius()" class="est-dot" />
           @if (p.label && showLabels()) {
             <text [attr.x]="sx(p.x) + 6" [attr.y]="sy(p.y) + 12" class="label est-label">
               {{ p.label }}
@@ -434,4 +439,15 @@ export class TrajectoryPlotComponent {
       deg: -(angle * 180) / Math.PI, // negative: SVG's y-axis points down
     };
   }
+
+  readonly DOT_MAX = 3.5;
+  readonly DOT_MIN = 1;
+  readonly DOT_FULL_UNTIL = 20;
+
+  dotRadius = computed(() => {
+    const n = this.estimates().length;
+    if (n <= this.DOT_FULL_UNTIL) return this.DOT_MAX;
+    const r = this.DOT_MAX * Math.sqrt(this.DOT_FULL_UNTIL / n);
+    return Math.max(r, this.DOT_MIN);
+  });
 }
