@@ -11,26 +11,27 @@
   <!-- ── Configuration ───────────────────────────────────────────── -->
   <section *ngIf="!initialised()">
     <h3>1. Configure Filter</h3>
-
+    <span class="input-span">
     <label>
-      Process noise Q
+      Process noise Q:
       <input type="number" [(ngModel)]="processNoise" step="0.001" min="0.001" />
     </label>
 
     <label>
-      Measurement noise R (σ²)
+      Measurement noise R (σ²):
       <input type="number" [(ngModel)]="measurementNoise" step="0.1" min="0.1" />
     </label>
 
     <label>
-      First measurement (seeds x₀)
+      First measurement (seeds x₀):
       <input type="number" [(ngModel)]="firstMeasurement" step="0.1" />
     </label>
 
     <label>
-      True value (Only used for visuals)
+      True value (Only used for visuals):
       <input type="number" [(ngModel)]="trueValue" step="0.1" min="0.1" />
     </label>
+    </span>
     <p class="hint">
       The first measurement will be used as the initial estimate (x₀ = z₁) and P₀ will be set to
       R — the principled initialisation strategy.

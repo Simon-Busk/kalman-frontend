@@ -25,7 +25,7 @@
   </fieldset>
 
   <label>
-    Measurement noise for the position measurements
+    Measurement noise for the position measurements:
     <input type="number" [(ngModel)]="measurementNoise[0][0]" step="0.1" min="0.1" />
   </label>
 
@@ -85,11 +85,11 @@
   <fieldset>
     <legend>True value (Only used for visuals)</legend>
     <label>
-      True starting position
+      True starting position:
     <input type="number" [(ngModel)]="truePosition" step="0.1" />
     </label>
     <label>
-      True constant velocity
+      True constant velocity:
     <input type="number" [(ngModel)]="trueVelocity" step="0.1" />
     </label>
   </fieldset>
@@ -118,7 +118,7 @@
   <div *ngIf="state" class="live-state">
     Step <strong>{{ state()!.step }}</strong> &nbsp;|&nbsp;
     <span class="live-state-label">Estimate x:</span>
-    <div class="vec">
+    <div class="vector">
       <strong>{{ state()!.estimate[0] | number: '1.4-4' }}</strong>
       <strong>{{ state()!.estimate[1] | number: '1.4-4' }}</strong>
     </div> &nbsp;|&nbsp;
@@ -135,7 +135,7 @@
       <strong>{{ state()!.kalmanGain[1][0] | number: '1.4-4' }}</strong>
     </div> |
     <span class="live-state-label">True value:</span>
-    <div class="vec">
+    <div class="vector">
       <strong>{{ truePosition}}</strong>
       <strong>{{ trueVelocity}}</strong>
     </div>
@@ -160,17 +160,12 @@
     <tr *ngFor="let r of history()">
       <td>{{ r.step }}</td>
       <td>
-        <div class="vec">
           <div>
             {{ r.measurement[0] | number: '1.4-4' }}
           </div>
-          <div>
-            {{ r.measurement[1] | number: '1.4-4' }}
-          </div>
-        </div>
       </td>
       <td>
-        <div class="vec">
+        <div class="vector">
           <div>{{ r.estimate[0] | number: '1.4-4' }}</div>
           <div>{{ r.estimate[1] | number: '1.4-4' }}</div>
         </div>

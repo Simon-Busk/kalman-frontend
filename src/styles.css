@@ -48,3 +48,7 @@ h3 {
 h1 {
   font-size: 3rem;
 }
+
+a {
+  color: var(--hint-text);
+}

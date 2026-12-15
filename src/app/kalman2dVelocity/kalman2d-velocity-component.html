@@ -12,17 +12,23 @@
   <section *ngIf="!initialised()">
     <h3>1. Configure Filter</h3>
 
-    <fieldset>
+    <fieldset class="input-fieldset">
       <legend>Initial state</legend>
+
       <label>
-        Initial position (x,y):
-        <input type="number" [(ngModel)]="initialState[0]" step="0.1" />
-        <input type="number" [(ngModel)]="initialState[1]" step="0.1" />
+        <span class="name">Initial position (x, y):</span>
+        <span class="vector">
+      <input type="number" [(ngModel)]="initialState[0]" step="0.1" aria-label="x" />
+      <input type="number" [(ngModel)]="initialState[1]" step="0.1" aria-label="y" />
+    </span>
       </label>
+
       <label>
-        Initial velocity (v<sub>x</sub>, v<sub>y</sub>):
-        <input type="number" [(ngModel)]="initialState[2]" step="0.1" />
-        <input type="number" [(ngModel)]="initialState[3]" step="0.1" />
+        <span class="name">Initial velocity (v<sub>x</sub>, v<sub>y</sub>):</span>
+        <span class="vector">
+      <input type="number" [(ngModel)]="initialState[2]" step="0.1" aria-label="v x" />
+      <input type="number" [(ngModel)]="initialState[3]" step="0.1" aria-label="v y" />
+    </span>
       </label>
     </fieldset>
 
@@ -164,17 +170,21 @@
     </div>
     </div>
 
-    <fieldset>
+    <fieldset class="input-fieldset">
       <legend>True value (Only used for visuals)</legend>
       <label>
-        True starting position
+        <span class="name">True starting position: </span>
+        <span class="vector">
         <input type="number" [(ngModel)]="truePosition[0]" step="0.1" />
         <input type="number" [(ngModel)]="truePosition[1]" step="0.1" />
+        </span>
       </label>
       <label>
-        True constant velocity
+        <span class="name">True constant velocity: </span>
+        <span class="vector">
         <input type="number" [(ngModel)]="trueVelocity[0]" step="0.1" />
         <input type="number" [(ngModel)]="trueVelocity[1]" step="0.1" />
+        </span>
       </label>
     </fieldset>
 
@@ -242,7 +252,7 @@
       <thead>
       <tr>
         <th>Step</th>
-        <th>Measurement <div class="vec"><div>x</div><div>y</div></div></th>
+        <th>Measurement <div class="vector"><div>x</div><div>y</div></div></th>
         <th>KF Estimate <div class="matrix"><div>x</div><div>v<sub>x</sub></div><div>y</div><div>v<sub>y</sub></div></div></th>
         <th>Measurement error</th>
         <th>Estimate position error</th>
@@ -253,7 +263,7 @@
       <tr *ngFor="let r of history()">
         <td>{{ r.step }}</td>
         <td>
-          <div class="vec">
+          <div class="vector">
             <div>
               {{ r.measurement[0] | number: '1.4-4' }}
             </div>

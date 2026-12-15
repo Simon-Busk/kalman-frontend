@@ -12,28 +12,36 @@
   <section *ngIf="!initialised()">
     <h3>1. Configuration</h3>
 
+    <span class="input-span">
     <label>
-      Number of simulated measurements
+      Number of simulated measurements:
       <input type="number" [(ngModel)]="numberOfSimulations" step="1" min="1" />
     </label>
 
     <label>
-      Variance of the simulated measurements
-      <input type="number" [(ngModel)]="variance[0]" step="0.1" min="0.1" />
-      <input type="number" [(ngModel)]="variance[1]" step="0.1" min="0.1" />
+      <span class="name">Variance of the simulated measurements:</span>
+      <span class="vector">
+        <input type="number" [(ngModel)]="variance[0]" step="0.1" min="0.1" />
+        <input type="number" [(ngModel)]="variance[1]" step="0.1" min="0.1" />
+      </span>
     </label>
 
     <label>
-      Mean of the simulated measurements
-      <input type="number" [(ngModel)]="truePosition[0]" step="1" />
-      <input type="number" [(ngModel)]="truePosition[1]" step="1" />
+      <span class="name">Start position for the simulated measurements:</span>
+      <span class="vector">
+        <input type="number" [(ngModel)]="truePosition[0]" step="1" />
+        <input type="number" [(ngModel)]="truePosition[1]" step="1" />
+      </span>
     </label>
 
     <label>
-      Velocity for the simulation data
-      <input type="number" [(ngModel)]="trueVelocity[0]" step="0.1" />
-      <input type="number" [(ngModel)]="trueVelocity[1]" step="0.1" />
+      <span class="name">Velocity for the simulation data:</span>
+      <span class="vector">
+        <input type="number" [(ngModel)]="trueVelocity[0]" step="0.1" />
+        <input type="number" [(ngModel)]="trueVelocity[1]" step="0.1" />
+      </span>
     </label>
+    </span>
 
     <button (click)="initialise()" [disabled]="loading()">
       {{ loading() ? 'Simulating…' : 'Simulate data' }}
@@ -60,7 +68,7 @@
       <thead>
       <tr>
         <th>Step</th>
-        <th>Measurement <div class="vec"><div>x</div><div>y</div></div></th>
+        <th>Measurement <div class="vector"><div>x</div><div>y</div></div></th>
         <th>KF Estimate <div class="matrix"><div>x</div><div>v<sub>x</sub></div><div>y</div><div>v<sub>y</sub></div></div></th>
         <th>Measurement error</th>
         <th>Estimate position error</th>
@@ -71,7 +79,7 @@
       <tr *ngFor="let r of history()">
         <td>{{ r.step }}</td>
         <td>
-          <div class="vec">
+          <div class="vector">
             <div>
               {{ r.measurement[0] | number: '1.4-4' }}
             </div>

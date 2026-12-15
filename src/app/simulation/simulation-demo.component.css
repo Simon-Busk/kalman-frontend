@@ -12,10 +12,11 @@ label {
 }
 input {
   margin-left: 0.5rem;
-  width: 120px;
+  width: 5rem;
+  border-radius: 5px;
 }
 button {
-  margin: 0.5rem 0.25rem;
+  margin: 0.5rem 0;
   padding: 0.4rem 1rem;
   cursor: pointer;
 }
@@ -51,7 +52,19 @@ button.reset {
   font-size: 0.85rem;
   margin: 0 0 0.5rem;
 }
-
+.input-span {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  gap: 1rem 0.75rem;
+}
+.input-span label {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
 /* Tables */
 table {
   width: 100%;

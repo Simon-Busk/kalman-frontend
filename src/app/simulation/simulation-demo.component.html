@@ -12,20 +12,22 @@
   <section *ngIf="!initialised">
     <h3>1. Configuration</h3>
 
+    <span class="input-span">
     <label>
-      Number of simulated measurements
+      Number of simulated measurements:
       <input type="number" [(ngModel)]="numberOfSimulations" step="1" min="1" />
     </label>
 
     <label>
-      Variance of the simulated measurements
+      Variance of the simulated measurements:
       <input type="number" [(ngModel)]="variance" step="0.1" min="0.1" />
     </label>
 
     <label>
-      Mean of the simulated measurements
+      Mean of the simulated measurements:
       <input type="number" [(ngModel)]="mean" step="1" />
     </label>
+    </span>
 
     <button (click)="initialise()" [disabled]="loading()">
       {{ loading() ? 'Simulating…' : 'Simulate data' }}

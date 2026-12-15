@@ -4,28 +4,6 @@
   gap: 0.6em;
 }
 
-.vec {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;  /* stack the two values */
-  align-items: flex-end;   /* right-align digits */
-  padding: 0.3em 0.9em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* square brackets */
-.vec::before,
-.vec::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0.4em;
-  border: 2px solid currentColor;
-}
-.vec::before { left: 0;  border-right: none; }
-.vec::after  { right: 0; border-left: none; }
-
 .matrix {
   position: relative;
   display: inline-grid;
@@ -77,26 +55,9 @@
   align-items: center;
   width: fit-content;
 }
-
-/* square brackets */
-.matrix::before,
-.matrix::after, .matrix-table::before, .matrix-table::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0.4em;
-  border: 2px solid currentColor;
-}
-.matrix::before, .matrix-table::before { left: 0;  border-right: none; }
-.matrix::after, .matrix-table::after { right: 0; border-left: none; }
-
-
 .input-matrix label {
   display: contents;
 }
-
-
 .simulation-demo {
   font-family: monospace;
   max-width: 1200px;
@@ -115,7 +76,7 @@ input {
   border-radius: 5px;
 }
 button {
-  margin: 0.5rem 0.25rem;
+  margin: 0.5rem 0;
   padding: 0.4rem 1rem;
   cursor: pointer;
 }
@@ -130,12 +91,50 @@ button.reset {
   padding: 0.5rem;
   border-radius: 4px;
 }
-
 .step-input {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
+}
+.input-span {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  gap: 1rem 0.75rem;
+}
+.input-span label {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.vector {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.3rem 0.8rem;
+}
+
+.vector::before,
+.vector::after, .matrix::before,
+.matrix::after, .matrix-table::before, .matrix-table::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.7rem;
+  border-radius: 50%;
+}
+.vector::before, .matrix::before, .matrix-table::before { left: 0;  border-left: 2px solid currentColor; }
+.vector::after, .matrix::after, .matrix-table::after  { right: 0; border-right: 2px solid currentColor; }
+
+.vector input {
+  width: 6ch;
+  text-align: center;
 }
 
 /* Tables */

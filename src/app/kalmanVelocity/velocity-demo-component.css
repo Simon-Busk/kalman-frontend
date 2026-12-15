@@ -8,29 +8,6 @@ input {
   align-items: center;   /* label centered against the vector */
   gap: 0.6em;
 }
-
-.vec {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;  /* stack the two values */
-  align-items: flex-end;   /* right-align digits */
-  padding: 0.3em 0.9em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* square brackets */
-.vec::before,
-.vec::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0.4em;
-  border: 2px solid currentColor;
-}
-.vec::before { left: 0;  border-right: none; }
-.vec::after  { right: 0; border-left: none; }
-
 .matrix {
   position: relative;
   display: inline-grid;
@@ -39,17 +16,14 @@ input {
   font-variant-numeric: tabular-nums;
   gap: 0.2em 1.2em;
 }
-
 .matrix-table {
   position: relative;
   display: inline-block;
   padding: 0 0.9em;
 }
-
 .matrix-table table {
   border-collapse: collapse;
 }
-
 .matrix-table input {
   display: block;
   width: 5em;
@@ -60,9 +34,34 @@ input {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-
 .matrix-table td {
   padding: 0.35em 0.25em;
+}
+
+.vector {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.3rem 0.8rem;
+}
+
+.vector::before,
+.vector::after, .matrix::before,
+.matrix::after, .matrix-table::before, .matrix-table::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.7rem;
+  border-radius: 50%;
+}
+.vector::before, .matrix::before, .matrix-table::before { left: 0;  border-left: 2px solid currentColor; }
+.vector::after, .matrix::after, .matrix-table::after  { right: 0; border-right: 2px solid currentColor; }
+
+.vector input {
+  width: 6ch;
+  text-align: center;
 }
 
 .field-error {
@@ -81,19 +80,6 @@ input {
   align-items: center;
   width: fit-content;
 }
-
-/* square brackets */
-.matrix::before,
-.matrix::after, .matrix-table::before, .matrix-table::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0.4em;
-  border: 2px solid currentColor;
-}
-.matrix::before, .matrix-table::before { left: 0;  border-right: none; }
-.matrix::after, .matrix-table::after { right: 0; border-left: none; }
 
 
 .input-matrix label {

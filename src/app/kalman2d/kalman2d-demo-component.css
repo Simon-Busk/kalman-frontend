@@ -3,29 +3,6 @@
   align-items: center;   /* label centered against the vector */
   gap: 0.6em;
 }
-
-.vec {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;  /* stack the two values */
-  align-items: flex-end;   /* right-align digits */
-  padding: 0.3em 0.9em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* square brackets */
-.vec::before,
-.vec::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0.4em;
-  border: 2px solid currentColor;
-}
-.vec::before { left: 0;  border-right: none; }
-.vec::after  { right: 0; border-left: none; }
-
 .matrix {
   position: relative;
   display: inline-grid;
@@ -34,17 +11,14 @@
   font-variant-numeric: tabular-nums;
   gap: 0.2em 1.2em;
 }
-
 .matrix-table {
   position: relative;
   display: inline-block;
   padding: 0 0.9em;
 }
-
 .matrix-table table {
   border-collapse: collapse;
 }
-
 .matrix-table input {
   display: block;
   width: 5em;
@@ -55,7 +29,6 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-
 .matrix-table td {
   padding: 0.35em 0.25em;
 }
@@ -77,18 +50,48 @@
   width: fit-content;
 }
 
-/* square brackets */
-.matrix::before,
+.input-span {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  gap: 1rem 0.75rem;
+}
+
+.input-span label {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.vector {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.3rem 0.8rem;
+}
+
+.vector::before,
+.vector::after, .matrix::before,
 .matrix::after, .matrix-table::before, .matrix-table::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 0.4em;
-  border: 2px solid currentColor;
+  width: 0.7rem;
+  border-radius: 50%;
 }
-.matrix::before, .matrix-table::before { left: 0;  border-right: none; }
-.matrix::after, .matrix-table::after { right: 0; border-left: none; }
+.vector::before, .matrix::before, .matrix-table::before { left: 0;  border-left: 2px solid currentColor; }
+.vector::after, .matrix::after, .matrix-table::after  { right: 0; border-right: 2px solid currentColor; }
+
+.vector input {
+  width: 6ch;
+  text-align: center;
+}
+
+
 
 
 .input-matrix label {
@@ -114,7 +117,7 @@ input {
   border-radius: 5px;
 }
 button {
-  margin: 0.5rem 0.25rem;
+  margin: 0.5rem 0;
   padding: 0.4rem 1rem;
   cursor: pointer;
 }
